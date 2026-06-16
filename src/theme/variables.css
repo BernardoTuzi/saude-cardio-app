@@ -1,0 +1,22 @@
+/* For information on how to create your own theme, please refer to:
+http://ionicframework.com/docs/theming/ */
+:root {
+}
+
+
+ion-item {
+  --min-height: 60px !important;
+  --padding-top: 15px !important;
+  --padding-bottom: 5px !important;
+  margin-bottom: 12px !important;
+}
+
+ion-input {
+  --padding-top: 8px !important;
+  --padding-bottom: 8px !important;
+}
+
+
+.item-label-floating {
+  margin-top: 10px !important;
+}

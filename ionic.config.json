@@ -1,0 +1,7 @@
+{
+  "name": "saude-cardio-app",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}
