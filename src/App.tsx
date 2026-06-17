@@ -35,6 +35,7 @@ import '@ionic/react/css/palettes/dark.system.css';
 
 /* Theme variables */
 import './theme/variables.css';
+import Integrantes from './pages/Integrantes';
 
 setupIonicReact();
 
@@ -65,6 +66,9 @@ const App: React.FC = () => (
           <Redirect to="/login" />
         </Route>
       </IonRouterOutlet>
+      <Route exact path="/integrantes">
+  <Integrantes />
+</Route>
     </IonReactRouter>
   </IonApp>
 );

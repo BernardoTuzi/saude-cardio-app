@@ -45,7 +45,7 @@ const Home: React.FC = () => {
 
     try {
       setCarregando(true);
-      const resposta = await api.get(`/usuarios/${usuarioId}/registros-saude`);
+      const resposta = await api.get(`/api/usuarios/${usuarioId}/registros-saude`);
       
       if (Array.isArray(resposta.data)) {
         setRegistros(resposta.data);
@@ -90,7 +90,6 @@ const Home: React.FC = () => {
                     {new Date(reg.dataHora).toLocaleString()}
                   </IonCardTitle>
                 </IonCardHeader>
-                {/* AQUI ADICIONAMOS A CLASSE ion-text-wrap PARA QUEBRAR LINHAS LONGAS */}
                 <IonCardContent className="ion-text-wrap">
                   <div style={{ marginBottom: '8px' }}>
                     <strong>FC:</strong> {reg.frequenciaCardiaca} BPM | <strong>PA:</strong> {reg.pressaoArterial}
@@ -118,6 +117,16 @@ const Home: React.FC = () => {
 
         <IonButton expand="block" className="ion-margin-top" onClick={() => history.push('/novo-registro')}>
           + Novo Registro
+        </IonButton>
+
+        <IonButton 
+          expand="block" 
+          fill="clear" 
+          color="medium" 
+          className="ion-margin-top" 
+          onClick={() => history.push('/integrantes')}
+        >
+          Ver Integrantes do Grupo
         </IonButton>
       </IonContent>
     </IonPage>

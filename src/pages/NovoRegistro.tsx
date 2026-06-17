@@ -31,10 +31,8 @@ const NovoRegistro: React.FC = () => {
 
   const handleSintomaChange = (sintoma: string, checked: boolean) => {
     if (checked) {
-      
       setSintomas((prev) => [...prev, sintoma]);
     } else {
-     
       setSintomas((prev) => prev.filter(s => s !== sintoma));
     }
   };
@@ -52,7 +50,9 @@ const NovoRegistro: React.FC = () => {
     };
 
     try {
-      await api.post(`/usuarios/${usuarioId}/registros-saude`, dadosRegistro);
+      // CORREÇÃO: Adicionado '/api' no início da URL para alinhar com o Controller
+      await api.post(`/api/usuarios/${usuarioId}/registros-saude`, dadosRegistro);
+      
       presentAlert({
         header: 'Sucesso!',
         message: 'Registro de saúde salvo com sucesso.',
@@ -107,7 +107,6 @@ const NovoRegistro: React.FC = () => {
                 <IonText color="medium">Sintomas apresentados:</IonText>
               </IonItem>
               
-              {/* Checkboxes controlados pelo estado */}
               <IonItem>
                 <IonCheckbox checked={sintomas.includes('Falta de ar')} onIonChange={(e) => handleSintomaChange('Falta de ar', e.detail.checked)}>Falta de ar</IonCheckbox>
               </IonItem>

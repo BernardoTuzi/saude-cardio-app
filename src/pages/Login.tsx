@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useHistory } from 'react-router-dom'; // <--- AQUI ESTÁ A IMPORTAÇÃO CORRETA
+import { useHistory } from 'react-router-dom';
 import { 
   IonContent, 
   IonHeader, 
@@ -19,7 +19,7 @@ import { loginService } from '../services/authService';
 
 const Login: React.FC = () => {
   const [email, setEmail] = useState<string>('');
-  const [password, setPassword] = useState<string>('');
+  const [senha, setSenha] = useState<string>(''); 
   const [presentAlert] = useIonAlert(); 
   const history = useHistory();
 
@@ -28,17 +28,16 @@ const Login: React.FC = () => {
 
     const dadosLogin: LoginRequest = {
       email: email,
-      password: password
+      senha: senha 
     };
 
     try {
-     
       const resposta = await loginService(dadosLogin);
       
       localStorage.setItem('token', resposta.token);
       localStorage.setItem('usuarioId', resposta.id.toString());
 
-     presentAlert({
+      presentAlert({
         header: 'Sucesso!',
         message: `Bem-vindo, ${resposta.firstName}!`,
         buttons: [{
@@ -48,8 +47,6 @@ const Login: React.FC = () => {
           }
         }],
       });
-
-     
 
     } catch (error) {
       console.error("Erro no login:", error);
@@ -100,8 +97,8 @@ const Login: React.FC = () => {
                     labelPlacement="floating" 
                     type="password" 
                     placeholder="Digite sua senha"
-                    value={password}
-                    onIonInput={(e: any) => setPassword(e.target.value)}
+                    value={senha} 
+                    onIonInput={(e: any) => setSenha(e.target.value)} // ALTERADO: Usando o novo setSenha
                     required 
                   />
                 </IonItem>
@@ -123,7 +120,6 @@ const Login: React.FC = () => {
               </div>
             </IonCardContent>
           </IonCard>
-
         </div>
       </IonContent>
     </IonPage>
